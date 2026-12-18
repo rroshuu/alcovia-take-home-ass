@@ -23,6 +23,15 @@ def create_app(data_dir=None, log_path=None):
     app.json.sort_keys = False
     store = Store(data_dir or ROOT / "data", log_path or ROOT / "actions_log.jsonl")
 
+    @app.get("/")
+    def index():
+        return jsonify({
+            "service": "Alcovia tool layer",
+            "tools_list": "GET /tools",
+            "call_a_tool": "POST /tools/<tool_name>",
+            "reset": "POST /reset",
+        })
+
     @app.get("/tools")
     def list_tools():
         return jsonify({"tools": TOOL_SPECS})
