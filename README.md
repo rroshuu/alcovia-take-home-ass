@@ -1,7 +1,8 @@
 # Alcovia tool layer
+HTTP service exposing the 8 assistant tools. Python 3.11+ and Flask.
 Alcovia Take-Home: The Tools Behind the Assistant
 A small HTTP service that exposes the tools an AI assistant would call for teens, parents and coaches. Every tool enforces who may see or change what in code, so a model that is tricked into asking for something it shouldn't still gets a refusal. The service also cleans the messy source data once at load, never presents a guess as an answer, and refuses unsafe actions such as rescheduling a past session.
-HTTP service exposing the 8 assistant tools. Python 3.11+ and Flask.
+
 
 ```bash
 pip install -r requirements.txt
